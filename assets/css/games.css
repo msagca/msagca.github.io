@@ -1,0 +1,280 @@
+/* Text on game art and on a game's own page is always light on its dark
+   --game-shade, whether the site is light or dark. */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+}
+/* In a window taller than the page, the covers grow and the footer stays at
+   the bottom. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+main:has(> .game-grid) {
+  flex: 1;
+  display: grid;
+}
+.game-cover {
+  --pad: clamp(1.2rem, 3vw, 2.6rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(32rem, 50vw, 54rem);
+  background: var(--game-shade);
+  color: #f4f2f0;
+}
+.game-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Behind the caption, which stays unpositioned so that the cover's link
+   stretches over the whole cover. */
+.game-cover .game-art {
+  z-index: -1;
+}
+.game-caption {
+  padding: 7rem var(--pad) var(--pad);
+  background: linear-gradient(
+    to top,
+    var(--game-shade),
+    color-mix(in srgb, var(--game-shade) 80%, transparent) 55%,
+    transparent
+  );
+  line-height: 1.4;
+}
+.game-caption h1,
+.game-caption h2,
+.game-next strong {
+  display: block;
+  margin: 0;
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.game-caption p {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-md);
+}
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+  margin-top: 1.2rem;
+  font-size: var(--text-base);
+}
+.game-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  /* Lines the icon up with the padding, not its larger target. */
+  margin-right: -0.5rem;
+  color: #fff;
+  font-size: 2rem;
+  transition: color 0.15s ease;
+}
+.game-source:not(:last-child) {
+  margin-right: 0;
+}
+.game-source:hover,
+.game-source:focus-visible {
+  color: var(--game-accent);
+  text-decoration: none;
+}
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 4px;
+  background: var(--game-accent);
+  color: #15100c;
+  font-weight: 700;
+}
+.game-cover-link {
+  color: inherit;
+}
+/* The whole cover is the link. */
+.game-cover-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.game-cover-link:hover,
+.game-cover-link:focus-visible,
+.game-next:hover,
+.game-btn:hover {
+  text-decoration: none;
+}
+.game-cover-link:focus-visible {
+  outline: none;
+}
+.game-cover:has(.game-cover-link:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 4px solid var(--game-accent);
+  pointer-events: none;
+}
+.game-btn:hover {
+  filter: brightness(1.12);
+}
+.game-cover h2,
+.game-next strong {
+  transition: color 0.15s ease;
+}
+.game-cover:hover h2,
+.game-next:hover strong,
+.game-next:focus-visible strong {
+  color: var(--game-accent);
+}
+.game-page {
+  background: var(--game-shade);
+  color: #f4f2f0;
+}
+.game-page :focus-visible {
+  outline-color: #fff;
+}
+.game-hero {
+  min-height: clamp(36rem, 52vw, 54rem);
+}
+.game-shot[hidden] {
+  display: none;
+}
+.game-hero .game-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+/* Leaves room for the icon beside the text on a phone. */
+.game-hero .game-caption > :first-child {
+  flex: 1 1 14rem;
+}
+.game-caption .game-note {
+  margin-top: 0.3rem;
+  font-size: var(--text-base);
+}
+.game-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.game-note a:hover,
+.game-note a:focus-visible {
+  color: var(--game-accent);
+}
+.game-hero h1 {
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  line-height: 0.95;
+}
+.game-picker {
+  display: flex;
+  flex-wrap: wrap;
+}
+.game-picker button {
+  flex: 1 1 10rem;
+  position: relative;
+  overflow: hidden;
+  height: clamp(5.5rem, 11vw, 9.5rem);
+  padding: 0;
+  border: 0;
+  background: var(--game-shade);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.game-picker button:focus-visible {
+  outline-offset: -3px;
+}
+.game-picker span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.25rem 0.85rem;
+  background: var(--game-shade);
+}
+.game-picker [aria-pressed="true"] span {
+  background: var(--game-accent);
+  color: #15100c;
+}
+.game-details {
+  padding: clamp(2.6rem, 6vw, 5.2rem) clamp(1.2rem, 3vw, 2.6rem);
+}
+.game-details h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  color: #fff;
+}
+/* One column for each paragraph where they fit. */
+.game-details div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem clamp(2.5rem, 7vw, 6.5rem);
+}
+.game-details p {
+  max-width: 34em;
+  margin: 0;
+}
+.game-features {
+  padding-top: 0;
+}
+.game-features ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.game-features a {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--game-accent);
+}
+.game-next {
+  min-height: 17rem;
+}
+.game-next strong {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  /* The same on every side, so the icon sits evenly in its corner. */
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  font-size: var(--text-sm);
+}
+.footer-engine {
+  display: inline-flex;
+}
+/* Touch screens cannot hover, so they always get the colors. */
+@media (hover: hover) {
+  .footer-engine img {
+    filter: grayscale(1);
+    transition: filter 0.2s ease;
+  }
+  .footer-engine:hover img,
+  .footer-engine:focus-visible img {
+    filter: none;
+  }
+}

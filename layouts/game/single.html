@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- $page := . -}}
+{{- $games := (where site.RegularPages "Type" "game").ByWeight -}}
+{{- $next := index $games 0 -}}
+{{- range $i, $g := $games }}{{ if and (eq $g.Permalink $page.Permalink) (lt (add $i 1) (len $games)) }}{{ $next = index $games (add $i 1) }}{{ end }}{{ end -}}
+<article class="game-page" style="--game-accent: {{ .Params.accent | safeCSS }}; --game-shade: {{ .Params.shade | safeCSS }}">
+  <header class="game-cover game-hero">
+    {{ range $i, $s := .Params.shots }}
+    <div class="game-shot" id="shot-{{ $i }}"{{ if $i }} hidden{{ end }}>
+      {{ partial "game-image.html" (dict "page" $page "file" .file "alt" .alt "class" "game-art" "focus" "47% 40%" "sizes" "(max-width: 900px) 280vw, 100vw" "eager" (eq $i 0)) }}
+    </div>
+    {{ end }}
+    <div class="game-caption">
+      <div>
+        <h1>{{ .Title }}</h1>
+        <p>{{ .Description }}</p>
+        {{ with .Params.note }}<p class="game-note">{{ . | markdownify }}</p>{{ end }}
+      </div>
+      <div class="game-actions">
+        {{ with .Params.source }}<a class="game-source" href="{{ . }}" title="Source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="visually-hidden">Source code on GitHub</span></a>{{ end }}
+        {{ with .Params.download }}<a class="game-btn" href="{{ . }}">Download for Windows</a>{{ end }}
+        {{ with .Params.store }}<a class="game-btn" href="{{ . }}">Store page</a>{{ end }}
+      </div>
+    </div>
+  </header>
+  {{ if gt (len .Params.shots) 1 }}
+  <div class="game-picker" role="group" aria-label="{{ .Params.shotsLabel | default "Choose a picture" }}">
+    {{ range $i, $s := .Params.shots }}
+    <button type="button" data-shot="shot-{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">
+      {{ partial "game-image.html" (dict "page" $page "file" .file "alt" "" "class" "game-art" "sizes" "(max-width: 700px) 50vw, 33vw") }}
+      <span>{{ .name }}</span>
+    </button>
+    {{ end }}
+  </div>
+  {{ end }}
+  <section class="game-details">
+    <h2>How it plays</h2>
+    <div>{{ .Content }}</div>
+  </section>
+  {{ with .Params.features }}
+  <section class="game-details game-features">
+    <h2>What it shows of Kuki</h2>
+    <ul>
+      {{ range . }}<li><a href="{{ .link }}">{{ .name }}</a> {{ .text }}</li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</article>
+{{ if ne $next.Permalink .Permalink }}
+<a class="game-cover game-next" href="{{ $next.RelPermalink }}" style="--game-accent: {{ $next.Params.accent | safeCSS }}; --game-shade: {{ $next.Params.shade | safeCSS }}">
+  {{ partial "game-image.html" (dict "page" $next "file" $next.Params.image "alt" "" "class" "game-art" "focus" $next.Params.focus "sizes" "100vw") }}
+  <span class="game-caption"><span>Next game</span><strong>{{ $next.Title }}</strong></span>
+</a>
+{{ end }}
+{{ end }}

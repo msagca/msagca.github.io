@@ -1,2 +1,1 @@
-post = "/:slug/"
-page = "/:slug/"
+game = "/:slug/"

@@ -1,0 +1,16 @@
+{{- /* GitHub Pages serves this for every address the site doesn't have. */ -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>{{ site.Title }}</title>
+  <script>location.replace("{{ "/" | relURL }}");</script>
+  <meta http-equiv="refresh" content="0; url={{ "/" | relURL }}">
+</head>
+<body>
+  <p><a href="{{ "/" | relURL }}">Go to the homepage</a></p>
+</body>
+</html>

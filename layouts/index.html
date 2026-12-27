@@ -1,5 +1,6 @@
 {{ define "main" }}
-<div class="post-list-wrap">
-  {{ partial "post-list.html" (where site.RegularPages "Type" "post").ByDate.Reverse }}
+<h1 class="visually-hidden">Games by {{ site.Title }}</h1>
+<div class="game-grid">
+  {{ range (where site.RegularPages "Type" "game").ByWeight }}{{ partial "game-cover.html" . }}{{ end }}
 </div>
 {{ end }}
