@@ -5,9 +5,7 @@
 {{ $description := .Description | default $excerpt | default site.Params.subtitle }}
 {{ $ogImage := "" }}
 {{ with .Params.image }}
-  {{ with $.Resources.GetMatch . }}{{ $ogImage = .Permalink }}{{ else }}{{ $ogImage = . | absURL }}{{ end }}
-{{ else }}
-  {{ with .Params.youtube }}{{ $ogImage = printf "https://img.youtube.com/vi/%s/hqdefault.jpg" . }}{{ end }}
+  {{ with $.Resources.GetMatch . }}{{ $ogImage = .Permalink }}{{ end }}
 {{ end }}
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $description }}">
@@ -16,7 +14,7 @@
 <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relURL }}" title="{{ site.Title }}">
 <link rel="canonical" href="{{ .Permalink }}">
 
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="website">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -29,11 +27,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css" integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <script>
   (function () {
@@ -41,13 +38,8 @@
       var stored = JSON.parse(localStorage.getItem("theme") || "{}");
       var osMode = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       var mode = (stored.mode && stored.osMode === osMode) ? stored.mode : osMode;
-      stored.mode = mode;
-      stored.osMode = osMode;
-      localStorage.setItem("theme", JSON.stringify(stored));
-      var root = document.documentElement;
-      root.setAttribute("data-mode", mode);
-      root.setAttribute("data-scheme-light", stored.light || "light");
-      root.setAttribute("data-scheme-dark", stored.dark || "dark");
+      localStorage.setItem("theme", JSON.stringify({ mode: mode, osMode: osMode }));
+      document.documentElement.setAttribute("data-mode", mode);
     } catch (e) {}
   })();
 </script>
@@ -56,44 +48,10 @@
   (resources.Get "css/colors.css")
   (resources.Get "css/base.css")
   (resources.Get "css/layout.css")
-  (resources.Get "css/post-list.css")
-  (resources.Get "css/code.css")
-  (resources.Get "css/toc.css")
-  (resources.Get "css/shader.css")
-  (resources.Get "css/row-scroll.css")
+  (resources.Get "css/games.css")
 }}
 {{ $style := $css | resources.Concat "css/site.css" }}
 {{ if hugo.IsProduction }}
   {{ $style = $style | minify | fingerprint }}
 {{ end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
-
-{{ if .Params.math }}
-<script>
-  window.MathJax = {
-    // Inline and display formulas wrap at operators when they don't fit.
-    output: { displayOverflow: "linebreak", linebreaks: { inline: true } },
-    tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]] },
-    startup: {
-      ready: function () {
-        MathJax.startup.defaultReady();
-        // A product of matrices never wraps: a break between factors would
-        // start a line with a lone factor followed by "=", which misreads.
-        // Such a formula scrolls inside its box when it doesn't fit instead.
-        var product = /\\end\{[bpvBV]?matrix\}\s*\\begin\{[bpvBV]?matrix\}/;
-        MathJax.startup.document.inputJax[0].postFilters.add(function (args) {
-          if (args.math.display && product.test(args.math.math)) {
-            args.data.root.attributes.set("overflow", "scroll");
-          }
-        });
-      },
-      pageReady: function () {
-        return MathJax.startup.defaultPageReady().then(function () {
-          if (window.SiteMath) window.SiteMath.fit();
-        });
-      }
-    }
-  };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js" defer></script>
-{{ end }}

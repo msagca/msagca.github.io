@@ -50,152 +50,27 @@ svg {
   outline-offset: 2px;
 }
 h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h2 {
   line-height: 1.25;
-  color: var(--emphasis);
-  scroll-margin-top: calc(var(--header-h) + 0.85rem);
 }
 :root {
-  --text-xl: 2.1rem;
-  --text-lg: 1.45rem;
   --text-md: 1.2rem;
   --text-base: 1rem;
   --text-sm: 0.86rem;
-  --measure: 40rem;
-  /* Grows into the free space beside the column, up to a cap. */
-  --rail-w: min(17rem, calc((100vw - var(--measure)) / 2 - 5 * var(--gutter)));
-  --icon: 0.95rem;
-  --icon-header: 1.25rem;
-  --icon-box: 1.55rem;
-  --icon-box-header: 1.9rem;
-  --header-h: calc(var(--icon-box-header) + 1.5rem);
-  --post-pad-top: 2.5rem;
-  --gutter: 1rem;
+  --icon: 1.25rem;
+  --icon-box: 1.9rem;
 }
 @media (max-width: 640px) {
   html {
     font-size: 16px;
   }
   :root {
-    --text-xl: 1.8rem;
-    --text-lg: 1.35rem;
     --text-md: 1.12rem;
     --text-sm: 0.82rem;
-    --gutter: 1rem;
   }
 }
-h1 {
-  font-size: var(--text-xl);
-}
-h2 {
-  font-size: var(--text-lg);
-}
-h3 {
-  font-size: var(--text-md);
-}
-h4 {
-  font-size: var(--text-base);
-}
-.scheme-picker,
-.post-meta,
-code,
-figure figcaption,
-.shader-error {
-  font-size: var(--text-sm);
-}
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol,
-blockquote,
-figure,
-.highlight,
-.post-body div:has(> iframe[src*="youtube"]) {
+p {
   margin: 1.25rem 0;
-}
-ul,
-ol {
-  padding-left: 2rem;
-}
-blockquote {
-  padding: 0.6rem 0.8rem;
-  border-left: 3px solid var(--accent);
-  color: var(--comment);
-  background: var(--bg-elevated);
-}
-blockquote p {
-  margin: 0;
-}
-figure {
-  text-align: center;
-}
-figure img {
-  display: block;
-  margin: 0 auto;
-}
-figure figcaption {
-  margin-top: 0.4rem;
-  color: var(--comment);
-}
-figure figcaption h4,
-figure figcaption p {
-  margin: 0;
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-}
-hr {
-  border: none;
-  border-top: 1px solid var(--fg-dim);
-  margin: 2rem 0;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-th,
-td {
-  border: 1px solid var(--fg-dim);
-  padding: 0.6rem 0.8rem;
-  text-align: left;
-}
-code {
-  font-family:
-    "Red Hat Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
-    monospace;
-}
-.post-body > :first-child {
-  margin-top: 0;
-}
-.post-body h2 {
-  margin-top: 2.6rem;
-}
-.post-body h3,
-.post-body h4 {
-  margin-top: 2rem;
-}
-pre {
-  font-size: var(--text-sm);
-  line-height: 1.55;
-}
-pre code {
-  font-size: inherit;
-}
-:not(pre) > code {
-  /* Wrapped inline code keeps its padding and corners on every line. */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  background: var(--bg-elevated);
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
 }
 .visually-hidden {
   position: absolute;
@@ -204,20 +79,4 @@ pre code {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-mjx-container {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-/* Back-to-back display formulas read as one group. */
-mjx-container[display="true"]:has(+ mjx-container[display="true"]) {
-  margin-bottom: 0.15em;
-}
-mjx-container[display="true"] + mjx-container[display="true"] {
-  margin-top: 0.15em;
-}
-mjx-container.math-scroll {
-  display: inline-block;
-  vertical-align: middle;
 }

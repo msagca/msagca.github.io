@@ -5,8 +5,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--gutter);
-  padding: 0.75rem var(--gutter);
+  gap: 1rem;
+  padding: 0.75rem 1rem;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
   transform: translateY(0);
@@ -17,23 +17,29 @@
 .site-header.site-header--hidden {
   transform: translateY(-100%);
 }
-.site-header-left,
 .site-header-right,
 .social-links {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.site-header-left {
-  min-width: 0;
-}
-.site-header-right {
-  justify-self: end;
-}
 .social-links {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.site-name {
+  justify-self: start;
+  font-size: var(--text-md);
+  font-weight: 800;
+  line-height: var(--icon-box);
+  color: var(--emphasis);
+  transition: color 0.15s ease;
+}
+.site-name:hover,
+.site-name:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
 }
 .icon-btn,
 .social-links a {
@@ -59,55 +65,12 @@
   color: var(--accent);
   text-decoration: none;
 }
-.icon-btn svg,
-.social-links a svg {
+.icon-btn svg {
   width: var(--icon);
   height: var(--icon);
   fill: currentColor;
 }
-.icon-btn i,
-.social-links i,
-.rail-title-icon {
+.social-links i {
   font-size: var(--icon);
   line-height: 1;
-}
-.site-header .icon-btn,
-.site-header .social-links a {
-  width: var(--icon-box-header);
-  height: var(--icon-box-header);
-}
-.site-header .icon-btn i,
-.site-header .social-links i {
-  font-size: var(--icon-header);
-}
-.site-header .icon-btn svg,
-.site-header .social-links a svg {
-  width: var(--icon-header);
-  height: var(--icon-header);
-}
-.scheme-picker {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-.scheme-name {
-  display: inline-block;
-  font: inherit;
-  color: var(--comment);
-  background: transparent;
-  border: none;
-  line-height: var(--icon-box-header);
-  padding: 0 0.4rem;
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
-.scheme-name:hover,
-.scheme-name:focus-visible {
-  color: var(--accent);
-}
-.page-content,
-.post-layout {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding: var(--post-pad-top) var(--gutter) 4rem;
 }

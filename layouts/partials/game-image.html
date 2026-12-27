@@ -1,0 +1,6 @@
+{{- /* A screenshot from a game's bundle: dict page, file, alt, sizes, class, focus, eager. */ -}}
+{{- $src := .page.Resources.GetMatch .file -}}
+{{- if not $src }}{{ errorf "%s: no image named %q" .page.File.Path .file }}{{ end -}}
+{{- $small := $src.Resize "640x q80" -}}
+{{- $medium := $src.Resize "1280x q80" -}}
+<img class="{{ .class }}" src="{{ $medium.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $medium.RelPermalink }} 1280w, {{ $src.RelPermalink }} {{ $src.Width }}w" sizes="{{ .sizes }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ .alt }}"{{ with .focus }} style="object-position: {{ . | safeCSS }}"{{ end }}{{ if not .eager }} loading="lazy"{{ end }}>
