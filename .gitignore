@@ -9,7 +9,6 @@
 .env.local
 .idea/
 .vscode/
-CLAUDE.md
 Thumbs.db
 assets/jsconfig.json
 desktop.ini

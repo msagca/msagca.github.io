@@ -1,76 +1,62 @@
+/* Lies over the art at the top of the page, which stays clickable. */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  transform: translateY(0);
-  transition:
-    transform 0.25s ease,
-    background-color 0.15s ease;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: linear-gradient(rgb(0 0 0 / 0.55), transparent);
+  pointer-events: none;
 }
-.site-header.site-header--hidden {
-  transform: translateY(-100%);
+.site-header a {
+  color: #fff;
+  pointer-events: auto;
 }
-.site-header-right,
+.site-header :focus-visible {
+  outline-color: #fff;
+}
+/* Each icon is half its size away from the edges. */
+.header-engine {
+  display: inline-flex;
+  margin: 28px;
+}
+/* Touch screens cannot hover, so they always get the colors. */
+@media (hover: hover) {
+  .header-engine img {
+    filter: grayscale(1);
+    transition: filter 0.2s ease;
+  }
+  .header-engine:hover img,
+  .header-engine:focus-visible img {
+    filter: none;
+  }
+}
 .social-links {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.social-links {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 7px;
+  font-size: 28px;
 }
-.site-name {
-  justify-self: start;
-  font-size: var(--text-md);
-  font-weight: 800;
-  line-height: var(--icon-box);
-  color: var(--emphasis);
-  transition: color 0.15s ease;
-}
-.site-name:hover,
-.site-name:focus-visible {
-  color: var(--accent);
-  text-decoration: none;
-}
-.icon-btn,
 .social-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--icon-box);
-  height: var(--icon-box);
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: transparent;
-  color: var(--comment);
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
+  display: block;
+  /* Two sides of 7px make the 14px between the icons. */
+  padding: 14px 7px;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
 }
-.icon-btn:hover,
-.icon-btn:focus-visible,
 .social-links a:hover,
 .social-links a:focus-visible {
-  color: var(--accent);
+  opacity: 1;
   text-decoration: none;
 }
-.icon-btn svg {
-  width: var(--icon);
-  height: var(--icon);
-  fill: currentColor;
+/* Inside the link, which touches the edge of the window. */
+.social-links a:focus-visible {
+  outline-offset: -4px;
 }
 .social-links i {
-  font-size: var(--icon);
-  line-height: 1;
+  display: block;
+  width: auto;
 }
