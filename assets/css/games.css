@@ -4,10 +4,15 @@
   /* The window's aspect ratio, rounded up. */
   --columns: 1;
   --per-row: min(var(--games), var(--columns));
-  display: grid;
-  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
-  /* Square covers, or wider ones when a square is taller than the window. */
-  grid-auto-rows: minmax(min(100cqi / var(--per-row), 100svh), auto);
+  display: flex;
+  flex-wrap: wrap;
+}
+.game-grid > .game-cover {
+  /* A pixel less, so that rounding never wraps a row early. The covers grow to
+     fill it, and the last row too when it has fewer. */
+  flex: 1 0 calc(100% / var(--per-row) - 1px);
+  /* Square, or wider when a square is taller than the window. */
+  min-height: min(100cqi / var(--per-row), 100svh);
 }
 @media (aspect-ratio > 1) {
   .game-grid {
@@ -28,7 +33,6 @@ main:has(> .game-grid) {
   container-type: inline-size;
 }
 .game-cover {
-  --pad: clamp(1.2rem, 3vw, 2.6rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -65,22 +69,22 @@ main:has(> .game-grid) {
 .game-next strong {
   display: block;
   margin: 0;
-  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  font-size: var(--text-xl);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
   color: #fff;
 }
 .game-caption p {
-  margin: 0.5rem 0 0;
+  margin: var(--space-sm) 0 0;
   font-size: var(--text-md);
 }
 .game-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem 1.2rem;
-  margin-top: 1.2rem;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
   font-size: var(--text-base);
 }
 .game-source {
@@ -90,9 +94,9 @@ main:has(> .game-grid) {
   width: 3rem;
   height: 3rem;
   /* Lines the icon up with the padding, not its larger target. */
-  margin-right: -0.5rem;
+  margin-right: calc((var(--icon) - 3rem) / 2);
   color: #fff;
-  font-size: 2rem;
+  font-size: var(--icon);
   transition: color 0.15s ease;
 }
 .game-source:not(:last-child) {
@@ -107,7 +111,7 @@ main:has(> .game-grid) {
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
-  padding: 0 1.5rem;
+  padding: 0 var(--space-md);
   border-radius: 4px;
   background: var(--game-accent);
   color: #15100c;
@@ -170,14 +174,14 @@ main:has(> .game-grid) {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0 1rem;
+  gap: 0 var(--space-md);
 }
 /* Leaves room for the icon beside the text on a phone. */
 .game-hero .game-caption > :first-child {
   flex: 1 1 14rem;
 }
 .game-caption .game-note {
-  margin-top: 0.3rem;
+  margin-top: var(--space-xs);
   font-size: var(--text-base);
 }
 .game-note a {
@@ -190,7 +194,7 @@ main:has(> .game-grid) {
   color: var(--game-accent);
 }
 .game-hero h1 {
-  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-size: var(--text-2xl);
   line-height: 0.95;
 }
 .game-picker {
@@ -217,7 +221,7 @@ main:has(> .game-grid) {
   position: absolute;
   left: 0;
   bottom: 0;
-  padding: 0.25rem 0.85rem;
+  padding: var(--space-xs) var(--space-sm);
   background: var(--game-shade);
 }
 .game-picker [aria-pressed="true"] span {
@@ -225,18 +229,18 @@ main:has(> .game-grid) {
   color: #15100c;
 }
 .game-details {
-  padding: clamp(2.6rem, 6vw, 5.2rem) clamp(1.2rem, 3vw, 2.6rem);
+  padding: calc(var(--pad) * 2) var(--pad);
 }
 .game-details h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-lg);
   color: #fff;
 }
 /* One column for each paragraph where they fit. */
 .game-details div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.25rem clamp(2.5rem, 7vw, 6.5rem);
+  gap: var(--space-md) calc(var(--pad) * 2);
 }
 .game-details p {
   max-width: 34em;
@@ -248,21 +252,18 @@ main:has(> .game-grid) {
 .game-features ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  gap: var(--space-md) var(--pad);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .game-features a {
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-xs);
   font-size: var(--text-md);
   font-weight: 700;
   color: var(--game-accent);
 }
 .game-next {
   min-height: 17rem;
-}
-.game-next strong {
-  font-size: clamp(2.5rem, 5vw, 4rem);
 }

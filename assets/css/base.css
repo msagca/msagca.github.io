@@ -16,7 +16,7 @@ html {
     Helvetica,
     Arial,
     sans-serif;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.7;
   scroll-behavior: smooth;
   transition:
@@ -53,19 +53,26 @@ h2 {
   line-height: 1.25;
 }
 :root {
-  --text-md: 1.2rem;
   --text-base: 1rem;
+  --text-md: 1.125rem;
+  /* Section headings, titles, and the title of a game's own page. */
+  --text-lg: clamp(1.6rem, 2.6vw, 2.2rem);
+  --text-xl: clamp(3.2rem, 6vw, 5.4rem);
+  --text-2xl: clamp(3.2rem, 11vw, 9.5rem);
+  --icon: 1.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1.25rem;
+  /* From the edges of the page to its icons and text. */
+  --pad: clamp(var(--space-md), 3vw, 2.5rem);
 }
 @media (max-width: 640px) {
   html {
-    font-size: 16px;
-  }
-  :root {
-    --text-md: 1.12rem;
+    font-size: 1rem;
   }
 }
 p {
-  margin: 1.25rem 0;
+  margin: var(--space-md) 0;
 }
 .visually-hidden {
   position: absolute;
