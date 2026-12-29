@@ -40,7 +40,8 @@ The body is the "How it plays" text, ideally two short paragraphs, which sit sid
 ## Architecture
 
 - **Config** is split by concern under `config/_default/`. Games are served at `/<slug>/` (`permalinks.toml`).
-  `menu.toml` has the `social` links at the top of every page.
+  `menu.toml` has the `social` links at the top of every page. `static/img/gamepad.svg` is both the tab icon
+  and the link to the homepage there.
 - **Games**: `layouts/index.html` draws a cover for each game (`partials/game-cover.html`) and
   `layouts/game/single.html` a game's page. Both take pictures through `partials/game-image.html`, which
   makes the smaller sizes and fails the build when a file is missing. The styles are in `games.css`; text
