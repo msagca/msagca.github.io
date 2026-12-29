@@ -25,7 +25,6 @@ html {
 }
 body {
   margin: 0;
-  min-height: 100vh;
   overflow-wrap: break-word;
 }
 a {
@@ -56,9 +55,6 @@ h2 {
 :root {
   --text-md: 1.2rem;
   --text-base: 1rem;
-  --text-sm: 0.86rem;
-  --icon: 1.25rem;
-  --icon-box: 1.9rem;
 }
 @media (max-width: 640px) {
   html {
@@ -66,7 +62,6 @@ h2 {
   }
   :root {
     --text-md: 1.12rem;
-    --text-sm: 0.82rem;
   }
 }
 p {

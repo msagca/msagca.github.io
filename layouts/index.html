@@ -1,6 +1,7 @@
 {{ define "main" }}
 <h1 class="visually-hidden">Games by {{ site.Title }}</h1>
-<div class="game-grid">
-  {{ range (where site.RegularPages "Type" "game").ByWeight }}{{ partial "game-cover.html" . }}{{ end }}
+{{ $games := where site.RegularPages "Type" "game" }}
+<div class="game-grid" style="--games: {{ len $games }}">
+  {{ range $games.ByWeight }}{{ partial "game-cover.html" . }}{{ end }}
 </div>
 {{ end }}

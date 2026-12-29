@@ -1,5 +1,5 @@
 <article class="game-cover" style="--game-accent: {{ .Params.accent | safeCSS }}; --game-shade: {{ .Params.shade | safeCSS }}">
-  {{ partial "game-image.html" (dict "page" . "file" .Params.image "alt" "" "class" "game-art" "focus" .Params.focus "sizes" "(max-width: 900px) 180vw, 90vw" "eager" true) }}
+  {{ partial "game-image.html" (dict "page" . "file" .Params.image "alt" "" "class" "game-art" "focus" .Params.focus "sizes" "(min-aspect-ratio: 1/1) min(178vh, 89vw), 178vw" "eager" true) }}
   <div class="game-caption">
     <h2><a class="game-cover-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p>{{ .Description }}</p>

@@ -1,18 +1,31 @@
 /* Text on game art and on a game's own page is always light on its dark
    --game-shade, whether the site is light or dark. */
 .game-grid {
+  /* The window's aspect ratio, rounded up. */
+  --columns: 1;
+  --per-row: min(var(--games), var(--columns));
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  /* Square covers, or wider ones when a square is taller than the window. */
+  grid-auto-rows: minmax(min(100cqi / var(--per-row), 100svh), auto);
 }
-/* In a window taller than the page, the covers grow and the footer stays at
-   the bottom. */
-body {
-  display: flex;
-  flex-direction: column;
+@media (aspect-ratio > 1) {
+  .game-grid {
+    --columns: 2;
+  }
+}
+@media (aspect-ratio > 2) {
+  .game-grid {
+    --columns: 3;
+  }
+}
+@media (aspect-ratio > 3) {
+  .game-grid {
+    --columns: 4;
+  }
 }
 main:has(> .game-grid) {
-  flex: 1;
-  display: grid;
+  container-type: inline-size;
 }
 .game-cover {
   --pad: clamp(1.2rem, 3vw, 2.6rem);
@@ -22,7 +35,6 @@ main:has(> .game-grid) {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(32rem, 50vw, 54rem);
   background: var(--game-shade);
   color: #f4f2f0;
 }
@@ -253,28 +265,4 @@ main:has(> .game-grid) {
 }
 .game-next strong {
   font-size: clamp(2.5rem, 5vw, 4rem);
-}
-.site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-  /* The same on every side, so the icon sits evenly in its corner. */
-  padding: clamp(1.2rem, 3vw, 2.6rem);
-  font-size: var(--text-sm);
-}
-.footer-engine {
-  display: inline-flex;
-}
-/* Touch screens cannot hover, so they always get the colors. */
-@media (hover: hover) {
-  .footer-engine img {
-    filter: grayscale(1);
-    transition: filter 0.2s ease;
-  }
-  .footer-engine:hover img,
-  .footer-engine:focus-visible img {
-    filter: none;
-  }
 }

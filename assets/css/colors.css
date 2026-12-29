@@ -2,25 +2,13 @@ html {
   color-scheme: dark;
   --bg: #101010;
   --fg: #b0b0b0;
-  --emphasis: #ffffff;
-  --comment: #50585d;
   --accent: #458ee6;
 }
-html[data-mode="light"] {
-  color-scheme: light;
-  --bg: #faf9f5;
-  --fg: #101010;
-  --emphasis: #000000;
-  --comment: #969ba5;
-  --accent: #0253be;
-}
 @media (prefers-color-scheme: light) {
-  html:not([data-mode]) {
+  html {
     color-scheme: light;
     --bg: #faf9f5;
     --fg: #101010;
-    --emphasis: #000000;
-    --comment: #969ba5;
     --accent: #0253be;
   }
 }
