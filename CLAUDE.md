@@ -16,7 +16,7 @@ There is no npm/node build step and no Hugo theme: layouts, CSS and JS are hand-
 - `hugo --gc --minify` makes the production build in `public/`, as CI does.
 - There are no lint, test or typecheck commands.
 
-CI (`.github/workflows/deploy.yml`) builds on push to `main` with the Hugo version pinned there and
+CI (`.github/workflows/deploy.yml`) builds on push to `main` with the latest Hugo and
 deploys to GitHub Pages. Images are tracked with Git LFS (`.gitattributes`: `*.gif`, `*.jpg`, `*.png`,
 `*.webm`).
 
@@ -49,5 +49,7 @@ The body is the "How it plays" text, ideally two short paragraphs, which sit sid
   hero picture.
 - **Missing addresses**: GitHub Pages serves `layouts/404.html` for them, which redirects to the homepage.
 - **CSS** files are concatenated in `head.html`: a new one must be added to its `$css` slice.
+- **Sizes**: text sizes (`--text-*`), spacing (`--space-*`, and `--pad` from the page's edges) and `--icon` are
+  set in `base.css`. Use them rather than new values.
 - **JS** files are built one by one in `layouts/_default/baseof.html`, each its own deferred script.
 - **Theming**: light and dark, one block each in `colors.css`, following the OS setting.
